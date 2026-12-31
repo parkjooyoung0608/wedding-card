@@ -67,21 +67,21 @@ VITE_KAKAO_API_KEY=...
 
 수정해야 할 값:
 
-| 키 | 설명 |
-|---|---|
-| `VITE_GROOM_FULL`, `VITE_BRIDE_FULL` | 풀네임 (예: 이용희, 김주희) |
-| `VITE_GROOM_FIRST`, `VITE_BRIDE_FIRST` | 이름만 (예: 용희, 주희) |
-| `VITE_GROOM_FIRST_EN`, `VITE_BRIDE_FIRST_EN` | 영문 이름 (예: YONGHEE) |
-| `VITE_GROOM_FATHER`, `VITE_GROOM_MOTHER` | 신랑 부모 |
-| `VITE_BRIDE_FATHER`, `VITE_BRIDE_MOTHER` | 신부 부모 |
-| `VITE_WEDDING_DATE` | "2026년 9월 19일" |
-| `VITE_WEDDING_DATE_NUMBER` | "2026. 09 .19" |
-| `VITE_WEDDING_DATE_EN` | "Saturday, September 19, 2026" |
-| `VITE_WEDDING_DAY` / `VITE_WEDDING_DAY_EN` | "토요일" / "SAT" |
-| `VITE_WEDDING_TIME` | "오후 12시 20분" |
-| `VITE_WEDDING_TIME_NUMBER` | "PM 12:20" |
-| `VITE_FIREBASE_*` 6개 | 새 Firebase 프로젝트 SDK config (8번 참고) |
-| `VITE_KAKAO_API_KEY` | 카카오 개발자 콘솔 JavaScript 키 |
+| 키                                           | 설명                                       |
+| -------------------------------------------- | ------------------------------------------ |
+| `VITE_GROOM_FULL`, `VITE_BRIDE_FULL`         | 풀네임 (예: 박주영, 최용호)                |
+| `VITE_GROOM_FIRST`, `VITE_BRIDE_FIRST`       | 이름만 (예: 주영, 용호)                    |
+| `VITE_GROOM_FIRST_EN`, `VITE_BRIDE_FIRST_EN` | 영문 이름 (예: YONGHEE)                    |
+| `VITE_GROOM_FATHER`, `VITE_GROOM_MOTHER`     | 신랑 부모                                  |
+| `VITE_BRIDE_FATHER`, `VITE_BRIDE_MOTHER`     | 신부 부모                                  |
+| `VITE_WEDDING_DATE`                          | "2026년 9월 19일"                          |
+| `VITE_WEDDING_DATE_NUMBER`                   | "2026. 09 .19"                             |
+| `VITE_WEDDING_DATE_EN`                       | "Saturday, September 19, 2026"             |
+| `VITE_WEDDING_DAY` / `VITE_WEDDING_DAY_EN`   | "토요일" / "SAT"                           |
+| `VITE_WEDDING_TIME`                          | "오후 12시 20분"                           |
+| `VITE_WEDDING_TIME_NUMBER`                   | "PM 12:20"                                 |
+| `VITE_FIREBASE_*` 6개                        | 새 Firebase 프로젝트 SDK config (8번 참고) |
+| `VITE_KAKAO_API_KEY`                         | 카카오 개발자 콘솔 JavaScript 키           |
 
 ---
 
@@ -95,12 +95,15 @@ VITE_KAKAO_API_KEY=...
 ## 4. 결혼식 날짜 — `src/sections/WeddingDay/`
 
 ### `Countdown.tsx:5`
+
 ```ts
 const targetDate = new Date("YYYY-MM-DDTHH:MM:00");
 ```
+
 예: `new Date("2026-09-19T12:20:00")`
 
 ### `Calendar.tsx`
+
 달력은 **하드코딩**된 그리드입니다. 다음을 직접 계산해서 수정해야 합니다.
 
 1. 해당 월 **1일의 요일** 확인 → 그만큼 앞에 빈 `<div></div>` 추가
@@ -110,6 +113,7 @@ const targetDate = new Date("YYYY-MM-DDTHH:MM:00");
 5. 마지막 줄은 7칸이 되도록 뒤에 빈 `<div></div>` 추가
 
 요일 확인 명령:
+
 ```bash
 date -d "YYYY-MM-DD" +"%A"
 ```
@@ -119,6 +123,7 @@ date -d "YYYY-MM-DD" +"%A"
 ## 5. 예식장 — `src/sections/Location/index.tsx`
 
 수정 위치:
+
 - `s_lat`, `s_lng`: 정확한 위경도
 - `descFirst`: 예식장 이름
 - `descSecond`: 도로명 주소
@@ -136,7 +141,10 @@ date -d "YYYY-MM-DD" +"%A"
 <title>우리의 결혼식 💍 | 신랑이름 & 신부이름</title>
 
 <meta property="og:title" content="신랑풀네임 ❤️ 신부풀네임 결혼합니다." />
-<meta property="og:description" content="YYYY년 M월 D일, 예식장이름에서 함께 축하해주세요." />
+<meta
+  property="og:description"
+  content="YYYY년 M월 D일, 예식장이름에서 함께 축하해주세요."
+/>
 <meta property="og:image" content="https://<프로젝트ID>.web.app/og-image.jpg" />
 <meta property="og:url" content="https://<프로젝트ID>.web.app" />
 ```
@@ -145,12 +153,12 @@ date -d "YYYY-MM-DD" +"%A"
 
 ## 7. 이미지 교체 — `src/assets/Images/` & `public/`
 
-| 파일 | 용도 |
-|---|---|
-| `src/assets/Images/hero-wedding.jpg` | 메인 랜딩 사진 |
-| `src/assets/Images/weddingPhoto_01.jpg` ~ `_09.jpg` | 갤러리 9장 |
-| `public/og-image.jpg` | 카카오톡 공유 시 썸네일 |
-| `public/favicon.png` | 파비콘 (선택) |
+| 파일                                                | 용도                    |
+| --------------------------------------------------- | ----------------------- |
+| `src/assets/Images/hero-wedding.jpg`                | 메인 랜딩 사진          |
+| `src/assets/Images/weddingPhoto_01.jpg` ~ `_09.jpg` | 갤러리 9장              |
+| `public/og-image.jpg`                               | 카카오톡 공유 시 썸네일 |
+| `public/favicon.png`                                | 파비콘 (선택)           |
 
 **파일명을 그대로 유지**하면 코드 수정 없이 동작합니다.
 크기/해상도는 기존 파일과 비슷한 비율로 준비하면 레이아웃이 깨지지 않습니다.
@@ -163,8 +171,13 @@ date -d "YYYY-MM-DD" +"%A"
 
 ### 8-1. 콘솔에서 프로젝트 만들기
 
+> **📛 네이밍 규칙 (필수)**: Firebase 프로젝트 이름은 **`wedding-card-<커플 이니셜>`** 형식으로 만듭니다.
+> 커플 이니셜은 작업 브랜치명과 동일하게 씁니다 (예: 브랜치 `yhjy` → 프로젝트 `wedding-card-yhjy`).
+> 이렇게 하면 배포 도메인이 `https://wedding-card-<이니셜>.web.app`으로 통일되어
+> 브랜치·프로젝트·도메인이 한눈에 매칭됩니다.
+
 1. https://console.firebase.google.com 접속
-2. **프로젝트 추가** → 프로젝트 이름 입력 (예: `wedding-card-yhjh`)
+2. **프로젝트 추가** → 프로젝트 이름 입력 (위 네이밍 규칙 적용, 예: `wedding-card-yhjy`)
 3. Google Analytics는 보통 비활성화로 진행 (선택)
 
 ### 8-2. 웹 앱 등록 & SDK config 받기
@@ -177,12 +190,12 @@ date -d "YYYY-MM-DD" +"%A"
 
 ```js
 const firebaseConfig = {
-  apiKey: "...",            // → VITE_FIREBASE_API_KEY
-  authDomain: "...",        // → VITE_FIREBASE_AUTH_DOMAIN
-  projectId: "...",         // → VITE_FIREBASE_PROJECT_ID
-  storageBucket: "...",     // → VITE_FIREBASE_STORAGE_BUCKET
+  apiKey: "...", // → VITE_FIREBASE_API_KEY
+  authDomain: "...", // → VITE_FIREBASE_AUTH_DOMAIN
+  projectId: "...", // → VITE_FIREBASE_PROJECT_ID
+  storageBucket: "...", // → VITE_FIREBASE_STORAGE_BUCKET
   messagingSenderId: "...", // → VITE_FIREBASE_MESSAGING_SENDER_ID
-  appId: "..."              // → VITE_FIREBASE_APP_ID
+  appId: "...", // → VITE_FIREBASE_APP_ID
 };
 ```
 
@@ -206,6 +219,7 @@ const firebaseConfig = {
 - `src/sections/Share/index.tsx`: `imageUrl`, 주소 복사 URL
 
 검색 명령:
+
 ```bash
 git grep "wedding-card-sgjy"   # 이전 도메인이 남아있는지 확인
 ```
