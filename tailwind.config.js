@@ -8,6 +8,7 @@ module.exports = {
         dynalight: ['"Dynalight"', "cursive"],
         plexSerif: ['"IBM Plex Serif"', "serif"],
         lora: ['"Lora"', "serif"],
+        nanumPen: ['"Nanum Pen Script"', "cursive"],
         body: ["system-ui", "Avenir", "Helvetica", "Arial", "sans-serif"],
       },
       colors: {

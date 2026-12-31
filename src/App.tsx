@@ -9,7 +9,8 @@ import Location from "@/sections/Location";
 import Donation from "@/sections/Donation";
 // import GuestBook from "@/sections/GuestBook";
 // import RSVP from "@/sections/RSVP";
-import Share from "@/sections/Share";
+// import Share from "@/sections/Share";
+import Footer from "@/sections/Footer";
 import "./App.css";
 
 declare global {
@@ -68,7 +69,8 @@ function App() {
         <Donation />
         {/* <GuestBook /> */}
         {/* <RSVP /> */}
-        <Share />
+        {/* <Share /> */}
+        <Footer />
       </div>
     </div>
   );
