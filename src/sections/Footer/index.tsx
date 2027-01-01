@@ -3,6 +3,9 @@ import footerPhoto from "@/assets/Images/footer-photo.png";
 import Toast from "@/components/Toast";
 import { GROOM_FULL, BRIDE_FULL } from "@/config/config";
 
+/** 공유 링크를 항상 배포 주소로 고정 (localhost 등 어디서 눌러도 동일) */
+const SITE_URL = "https://wedding-card-yhjy.web.app";
+
 function KakaoIcon() {
   return (
     <span className="inline-flex items-center justify-center w-[18px] h-[18px] rounded-full bg-[#FEE500]">
@@ -39,18 +42,18 @@ export default function Footer() {
       content: {
         title: `${GROOM_FULL} ♥ ${BRIDE_FULL} 결혼합니다.`,
         description: "2027.06.05 토요일 오전 11시\n더화이트베일",
-        imageUrl: `${window.location.origin}/og-image.jpg`,
+        imageUrl: `${SITE_URL}/og-image.jpg`,
         link: {
-          mobileWebUrl: window.location.href,
-          webUrl: window.location.href,
+          mobileWebUrl: SITE_URL,
+          webUrl: SITE_URL,
         },
       },
       buttons: [
         {
           title: "청첩장 보기",
           link: {
-            mobileWebUrl: window.location.href,
-            webUrl: window.location.href,
+            mobileWebUrl: SITE_URL,
+            webUrl: SITE_URL,
           },
         },
       ],
@@ -58,7 +61,7 @@ export default function Footer() {
   };
 
   const handleCopyUrl = () => {
-    navigator.clipboard.writeText(`${window.location.origin}/`).then(() => {
+    navigator.clipboard.writeText(`${SITE_URL}/`).then(() => {
       setShowToast(true);
       window.clearTimeout(toastTimer.current);
       toastTimer.current = window.setTimeout(() => setShowToast(false), 2000);
