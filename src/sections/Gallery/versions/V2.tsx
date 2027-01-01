@@ -1,6 +1,7 @@
 import { useState } from "react";
 import Modal from "@/sections/Gallery/Modal";
 import { photos } from "@/config/data/gallery";
+import middlePhoto from "@/assets/Images/middle-photo.jpg";
 
 /**
  * 갤러리 V2 - 중간사진 + 테두리 없는 3×5 정사각형 타일 (디자인 시안)
@@ -31,6 +32,14 @@ export default function GalleryV2() {
 
   return (
     <div className="bg-white">
+      {/* 갤러리 위 중간 사진 */}
+      <img
+        src={middlePhoto}
+        alt="중간 사진"
+        className="block w-full h-auto"
+        decoding="async"
+      />
+
       {/* 테두리 없이 3 x 5 정사각형 그리드 */}
       <div className="grid grid-cols-3 gap-0 w-full">
         {photos.map((photo, idx) => (

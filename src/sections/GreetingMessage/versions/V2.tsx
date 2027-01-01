@@ -51,7 +51,7 @@ export default function GreetingMessageV2() {
         </div>
 
         {/* 폴라로이드 사진 */}
-        <div className="absolute left-5 top-[1%] w-[38%] -rotate-2 bg-white p-[11px] pb-8 shadow-[0_8px_22px_rgba(0,0,0,0.45)] z-20">
+        <div className="absolute left-5 top-[1%] w-[38%] -rotate-2 bg-white p-[6px] pb-6 shadow-[0_8px_22px_rgba(0,0,0,0.45)] z-20">
           <img
             src={greetingPhoto}
             alt="신랑 신부"

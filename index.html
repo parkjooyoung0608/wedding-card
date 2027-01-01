@@ -3,7 +3,10 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no"
+    />
     <title>우리의 결혼식 💍 | 용호 & 주영</title>
 
     <!-- ✅ 파비콘 -->
@@ -27,6 +30,12 @@
     <meta property="og:url" content="https://wedding-card-yhjy.web.app" />
     <!-- public/index.html -->
     <script src="https://developers.kakao.com/sdk/js/kakao.min.js"></script>
+    <!-- iOS Safari 핀치줌 방지 (viewport 설정 무시 대응) -->
+    <script>
+      document.addEventListener("gesturestart", function (e) {
+        e.preventDefault();
+      });
+    </script>
   </head>
   <body>
     <div id="root"></div>
